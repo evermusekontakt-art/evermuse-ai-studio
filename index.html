@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVERMUSE AI Studio</title>
+<style>
+body {
+  background: #10251e;
+  color: #e8c66b;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+main {
+  max-width: 700px;
+  margin: auto;
+}
+button {
+  background: #e8c66b;
+  color: #10251e;
+  border: none;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 6px 0;
+  width: 100%;
+  font-size: 17px;
+  font-weight: bold;
+}
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>EVER★MUSE</h1>
+<h2>AI Studio 1.0</h2>
+<p>Dein kreatives KI-Studio</p>
+
+<button onclick="studio('Bild')">🎨 Image Studio</button>
+<button onclick="studio('Video')">🎬 Video Studio</button>
+<button onclick="studio('Stimme')">🎙️ Voice Studio</button>
+<button onclick="studio('Sprechendes Foto')">🗣️ Talking Studio</button>
+<button onclick="studio('Website')">🌐 Website Studio</button>
+<button onclick="studio('Social Media')">📱 Social Studio</button>
+<button onclick="studio('Kinderbuch')">📚 Book Studio</button>
+<button onclick="studio('Figur')">🐉 Character Studio</button>
+
+<h2 id="module">Image Studio</h2>
+<textarea id="idea" rows="5"
+placeholder="Beschreibe deine Idee..."></textarea>
+
+<button onclick="generate()">Prompt erstellen</button>
+<textarea id="result" rows="7"
+placeholder="Dein fertiger Prompt"></textarea>
+
+<p>© EVER★MUSE AI Studio</p>
+</main>
+
+<script>
+let mode = 'Bild';
+
+function studio(name) {
+  mode = name;
+  document.getElementById('module').textContent =
+    name + ' Studio';
+  document.getElementById('idea').focus();
+}
+
+function generate() {
+  const idea = document.getElementById('idea').value.trim();
+  if (!idea) {
+    alert('Bitte beschreibe deine Idee.');
+    return;
+  }
+  document.getElementById('result').value =
+    'Erstelle ein hochwertiges Projekt: ' + mode +
+    '. Idee: ' + idea +
+    '. Professionelle Qualität, konsistentes Design und klare Gestaltung.';
+}
+</script>
+</body>
+</html>
